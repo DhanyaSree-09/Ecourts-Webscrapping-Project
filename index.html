@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>eCourts Cause List — Frontend</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>eCourts Cause List — UI</h1>
+
+    <form id="causeForm" autocomplete="off">
+      <div class="form-row">
+        <label for="state">State / UT</label>
+        <select id="state" name="state" required></select>
+      </div>
+
+      <div class="form-row">
+        <label for="district">District</label>
+        <select id="district" name="district">
+          <option value="">Select district</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="court_complex">Court Complex</label>
+        <select id="court_complex" name="court_complex">
+          <option value="">Select court complex</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="court">Court</label>
+        <select id="court" name="court">
+          <option value="">Select court</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="date">Cause List Date</label>
+        <div class="date-row">
+          <input id="date" name="date" type="text" placeholder="dd-mm-yyyy" />
+          <div class="date-buttons">
+            <button type="button" id="todayBtn">Today</button>
+            <button type="button" id="tomorrowBtn">Tomorrow</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row small-grid">
+        <div>
+          <label>Case Type</label>
+          <select id="case_type" name="case_type">
+            <option value="criminal">Criminal</option>
+            <option value="civil">Civil</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="captcha">Captcha</label>
+          <div class="captcha-wrap">
+            <img id="captcha_img" alt="CAPTCHA unavailable" />
+            <button type="button" id="load_captcha">Load CAPTCHA</button>
+          </div>
+          <input id="captcha_input" name="captcha" type="text" placeholder="Enter CAPTCHA" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="save_path">Save Path (server-side)</label>
+        <input id="save_path" name="save_path" type="text" placeholder="./saved_files" />
+      </div>
+
+      <div class="form-row actions">
+        <button id="search_btn" type="submit">Search / Run</button>
+        <button id="clear_btn" type="button">Clear</button>
+      </div>
+    </form>
+
+    <section id="results">
+      <h2>Results</h2>
+      <div id="status" class="muted">No search yet.</div>
+      <ul id="case_list"></ul>
+    </section>
+
+    <footer>
+      <small>Backend endpoints: /api/states, /api/districts?state=..., /api/court_complexes?state=&district=..., /api/courts?state=&district=&complex=..., /api/captcha (POST), /api/search (POST), /api/case?serial=...</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
